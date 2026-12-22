@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pravaah — Infotainment Concept</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="screen" data-theme="dark">
+
+      <!-- ===== Status bar ===== -->
+      <header class="statusbar">
+        <div class="sb-left">
+          <span class="brand">PRAVAAH</span>
+          <span class="sb-sep"></span>
+          <span id="sb-mode" class="pill">City</span>
+        </div>
+        <div class="sb-center">
+          <span id="clock">--:--</span>
+          <span id="date" class="muted"></span>
+        </div>
+        <div class="sb-right">
+          <span class="muted" id="sb-outside">31°C</span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
+          <span class="signal"><i></i><i></i><i></i><i></i></span>
+          <span class="muted">5G</span>
+        </div>
+      </header>
+
+      <!-- ===== Main ===== -->
+      <main class="main">
+        <!-- left driving column -->
+        <aside class="drivecol">
+          <div class="speed">
+            <span id="speed">0</span>
+            <small>km/h</small>
+          </div>
+          <div class="gear" id="gear">
+            <span>P</span><span>R</span><span>N</span><span class="on">D</span>
+          </div>
+          <div class="range">
+            <div class="range-bar"><i id="range-fill"></i></div>
+            <div class="range-row"><span id="range-km">412 km</span><span class="muted">range</span></div>
+          </div>
+          <div class="nextturn" id="nextturn">
+            <svg viewBox="0 0 24 24" class="turn-ic"><path d="M8 20V11a4 4 0 0 1 4-4h6M15 4l3 3-3 3"/></svg>
+            <div>
+              <b id="turn-dist">600 m</b>
+              <span id="turn-road" class="muted">Turn right onto Shaheed Path</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- app viewport -->
+        <section class="viewport" id="viewport">
+
+          <!-- HOME -->
+          <div class="app active" data-app="home">
+            <div class="grid-home">
+              <div class="card card-map" data-open="nav">
+                <svg class="mini-map" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"></svg>
+                <div class="card-overlay">
+                  <span class="eyebrow" data-i18n="navigation">Navigation</span>
+                  <b id="home-dest">Chaudhary Charan Singh Airport</b>
+                  <span class="muted"><span id="home-eta">24 min</span> · <span id="home-dist">14.2 km</span></span>
+                </div>
+              </div>
+              <div class="card card-media" data-open="media">
+                <span class="eyebrow" data-i18n="nowPlaying">Now playing</span>
+                <div class="np">
+                  <div class="art" id="home-art"></div>
+                  <div class="np-meta">
+                    <b id="home-track">Monsoon Drive</b>
+                    <span class="muted" id="home-artist">Raag Collective</span>
+                  </div>
+                </div>
+                <div class="progress"><i id="home-prog"></i></div>
+                <div class="np-ctrls">
+                  <button class="icbtn" data-act="prev"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button>
+                  <button class="icbtn big" data-act="toggle"><svg viewBox="0 0 24 24" class="play-ic"><path d="M7 4l13 8-13 8z"/></svg></button>
+                  <button class="icbtn" data-act="next"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+                </div>
+              </div>
+              <div class="card card-vehicle" data-open="vehicle">
+                <span class="eyebrow" data-i18n="vehicle">Vehicle</span>
+                <div class="tyres-mini">
+                  <span>32</span><span>32</span><span>33</span><span class="warn">29</span>
+                </div>
+                <span class="muted small">psi · rear-right low</span>
+              </div>
+              <div class="card card-weather">
+                <span class="eyebrow" data-i18n="weather">Weather</span>
+                <div class="wx"><b>31°</b><span class="muted">Haze · AQI 142</span></div>
+                <span class="muted small">Lucknow · Sunset 5:23 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- NAV -->
+          <div class="app" data-app="nav">
+            <div class="nav-wrap">
+              <svg class="big-map" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid slice"></svg>
+              <div class="nav-panel">
+                <div class="search">
+                  <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                  <input id="nav-search" placeholder="Where to?" data-i18n-ph="whereTo" />
+                </div>
+                <ul class="dest-list" id="dest-list"></ul>
+                <div class="route-sum">
+                  <div><b id="nav-eta">24 min</b><span class="muted" id="nav-dist">14.2 km</span></div>
+                  <button class="btn primary" id="nav-go" data-i18n="start">Start</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MEDIA -->
+          <div class="app" data-app="media">
+            <div class="media-wrap">
+              <div class="media-main">
+                <div class="art big" id="media-art"></div>
+                <div class="media-info">
+                  <span class="eyebrow" id="media-src">Bluetooth · Aarav's phone</span>
+                  <h2 id="media-track">Monsoon Drive</h2>
+                  <span class="muted" id="media-artist">Raag Collective</span>
+                  <canvas id="viz" width="520" height="70"></canvas>
+                  <div class="progress lg"><i id="media-prog"></i></div>
+                  <div class="times muted"><span id="t-cur">0:00</span><span id="t-tot">3:42</span></div>
+                  <div class="np-ctrls">
+                    <button class="icbtn" data-act="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 9.6L17 6h4M18 3l3 3-3 3M18 15l3 3-3 3"/></svg></button>
+                    <button class="icbtn" data-act="prev"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button>
+                    <button class="icbtn big" data-act="toggle"><svg viewBox="0 0 24 24" class="play-ic"><path d="M7 4l13 8-13 8z"/></svg></button>
+                    <button class="icbtn" data-act="next"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+                    <button class="icbtn" data-act="like"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+                  </div>
+                </div>
+              </div>
+              <div class="media-side">
+                <div class="seg" id="media-tabs">
+                  <button class="on" data-src="bt">Bluetooth</button>
+                  <button data-src="fm">FM</button>
+                  <button data-src="pod">Podcasts</button>
+                </div>
+                <ul class="list" id="media-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHONE -->
+          <div class="app" data-app="phone">
+            <div class="phone-wrap">
+              <div>
+                <span class="eyebrow" data-i18n="recents">Recents</span>
+                <ul class="list" id="contacts"></ul>
+              </div>
+              <div class="dialer">
+                <div class="dial-display" id="dial-display">&nbsp;</div>
+                <div class="dialpad" id="dialpad"></div>
+                <button class="btn call" id="dial-call">
+                  <svg viewBox="0 0 24 24" class="ic"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VEHICLE -->
+          <div class="app" data-app="vehicle">
+            <div class="veh-wrap">
+              <div class="car-view">
+                <svg viewBox="0 0 260 440" class="car-svg">
+                  <defs>
+                    <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#2a3442"/><stop offset=".5" stop-color="#3c4a5c"/><stop offset="1" stop-color="#2a3442"/></linearGradient>
+                  </defs>
+                  <rect x="40" y="20" width="180" height="400" rx="60" fill="url(#body)" stroke="var(--line)" />
+                  <rect x="62" y="110" width="136" height="70" rx="18" fill="#0d141d" opacity=".9"/>
+                  <rect x="62" y="300" width="136" height="50" rx="14" fill="#0d141d" opacity=".9"/>
+                  <rect x="70" y="190" width="120" height="100" rx="10" fill="#1a2330"/>
+                  <g class="tyre" data-t="fl"><rect x="22" y="70" width="22" height="64" rx="8"/></g>
+                  <g class="tyre" data-t="fr"><rect x="216" y="70" width="22" height="64" rx="8"/></g>
+                  <g class="tyre" data-t="rl"><rect x="22" y="300" width="22" height="64" rx="8"/></g>
+                  <g class="tyre warn" data-t="rr"><rect x="216" y="300" width="22" height="64" rx="8"/></g>
+                  <rect x="70" y="24" width="40" height="8" rx="4" fill="#fff" opacity=".7"/>
+                  <rect x="150" y="24" width="40" height="8" rx="4" fill="#fff" opacity=".7"/>
+                  <rect x="70" y="408" width="40" height="7" rx="3" fill="#e5484d"/>
+                  <rect x="150" y="408" width="40" height="7" rx="3" fill="#e5484d"/>
+                </svg>
+                <span class="tp" style="left:4%;top:22%">FL <b>32</b></span>
+                <span class="tp" style="right:4%;top:22%">FR <b>32</b></span>
+                <span class="tp" style="left:4%;top:72%">RL <b>33</b></span>
+                <span class="tp warn" style="right:4%;top:72%">RR <b>29</b></span>
+              </div>
+              <div class="veh-controls">
+                <span class="eyebrow" data-i18n="driveMode">Drive mode</span>
+                <div class="modes" id="modes">
+                  <button data-mode="Eco"><b>Eco</b><small>Max range</small></button>
+                  <button data-mode="City" class="on"><b>City</b><small>Balanced</small></button>
+                  <button data-mode="Sport"><b>Sport</b><small>Sharp throttle</small></button>
+                  <button data-mode="Terrain"><b>Terrain</b><small>4WD · low traction</small></button>
+                </div>
+                <span class="eyebrow" data-i18n="assist">Driver assist</span>
+                <div class="toggles">
+                  <label class="tg"><span>Adaptive cruise</span><input type="checkbox" checked><i></i></label>
+                  <label class="tg"><span>Lane keep assist</span><input type="checkbox" checked><i></i></label>
+                  <label class="tg"><span>Auto emergency braking</span><input type="checkbox" checked><i></i></label>
+                  <label class="tg"><span>Hill descent control</span><input type="checkbox"><i></i></label>
+                  <label class="tg"><span>Ambient lighting</span><input type="checkbox" id="ambient" checked><i></i></label>
+                  <label class="tg"><span>Child lock</span><input type="checkbox"><i></i></label>
+                </div>
+                <div class="stats">
+                  <div><b>14.8</b><span class="muted">km/l avg</span></div>
+                  <div><b>18,240</b><span class="muted">odometer km</span></div>
+                  <div><b>2,100</b><span class="muted">km to service</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SETTINGS -->
+          <div class="app" data-app="settings">
+            <div class="set-wrap">
+              <div class="set-group">
+                <span class="eyebrow" data-i18n="display">Display</span>
+                <div class="seg" id="theme-seg">
+                  <button class="on" data-theme="dark">Dark</button>
+                  <button data-theme="light">Light</button>
+                </div>
+                <span class="eyebrow">Accent</span>
+                <div class="swatches" id="swatches">
+                  <button style="--c:#e4002b" class="on"></button>
+                  <button style="--c:#ff8a1f"></button>
+                  <button style="--c:#2bb3ff"></button>
+                  <button style="--c:#3ddc97"></button>
+                  <button style="--c:#b48cff"></button>
+                </div>
+              </div>
+              <div class="set-group">
+                <span class="eyebrow" data-i18n="language">Language</span>
+                <div class="seg" id="lang-seg">
+                  <button class="on" data-lang="en">English</button>
+                  <button data-lang="hi">हिंदी</button>
+                </div>
+                <span class="eyebrow">Brightness</span>
+                <input type="range" id="brightness" min="40" max="100" value="100" />
+              </div>
+              <div class="set-group">
+                <span class="eyebrow">Connected</span>
+                <ul class="list compact">
+                  <li><span>Aarav's phone</span><span class="muted">Bluetooth · CarPlay</span></li>
+                  <li><span>OTA software</span><span class="muted">v4.2.1 · up to date</span></li>
+                  <li><span>Wi-Fi hotspot</span><span class="muted">Off</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </main>
+
+      <!-- ===== Dock ===== -->
+      <footer class="dock">
+        <div class="clim" data-side="driver">
+          <button class="cbtn" data-t="-1">−</button>
+          <span class="temp"><b id="t-driver">22.0</b>°</span>
+          <button class="cbtn" data-t="1">+</button>
+        </div>
+
+        <nav class="apps">
+          <button data-app="home" class="on" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+          <button data-app="nav" title="Navigation"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-4-8 4z"/></svg></button>
+          <button data-app="media" title="Media"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+          <button id="mic" class="mic" title="Voice"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
+          <button data-app="phone" title="Phone"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+          <button data-app="vehicle" title="Vehicle"><svg viewBox="0 0 24 24"><path d="M3 15l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 6v4h-3v-2H6v2H3z"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></svg></button>
+          <button data-app="settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+        </nav>
+
+        <div class="fan">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M12 12c0-4 1-8 4-8s2 5-4 8zM12 12c4 0 8 1 8 4s-5 2-8-4zM12 12c0 4-1 8-4 8s-2-5 4-8zM12 12c-4 0-8-1-8-4s5-2 8 4z"/></svg>
+          <div class="fan-bars" id="fan-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="chip on" id="ac-btn">A/C</button>
+          <button class="chip" id="seat-btn">Seat ❄</button>
+        </div>
+
+        <div class="clim" data-side="pass">
+          <button class="cbtn" data-t="-1">−</button>
+          <span class="temp"><b id="t-pass">22.0</b>°</span>
+          <button class="cbtn" data-t="1">+</button>
+        </div>
+      </footer>
+
+      <!-- ===== Voice overlay ===== -->
+      <div class="voice" id="voice">
+        <div class="voice-inner">
+          <div class="orb"><i></i><i></i><i></i></div>
+          <p id="voice-text">Namaste! How can I help?</p>
+          <input id="voice-input" placeholder='Try "navigate to Hazratganj", "temperature 20", "sport mode", "call Mom"' />
+          <div class="chips">
+            <button class="chip">Navigate to Hazratganj</button>
+            <button class="chip">Play next song</button>
+            <button class="chip">Set temperature to 20</button>
+            <button class="chip">Terrain mode</button>
+            <button class="chip">Call Mom</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Call overlay ===== -->
+      <div class="callov" id="callov">
+        <div class="avatar" id="call-av">M</div>
+        <h2 id="call-name">Mom</h2>
+        <span class="muted" id="call-state">Calling…</span>
+        <button class="btn end" id="call-end">End</button>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <p class="footnote">Pravaah · in-car infotainment concept for Mahindra · demo UI, not an official Mahindra product · press <kbd>V</kbd> for voice</p>
+  <script src="app.js"></script>
+</body>
+</html>
